@@ -1,4 +1,9 @@
 package com.coding.bankingmanagementsystem.dto;
 
+import lombok.Data;
+
+@Data
 public class DepositRequestDto {
+    private Long  accountNumber;
+    private Long amount ;
 }

@@ -1,4 +1,7 @@
 package com.coding.bankingmanagementsystem.repository;
 
-public interface TransactionRepository {
+import com.coding.bankingmanagementsystem.entity.Transaction;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface TransactionRepository extends JpaRepository<Transaction , Long> {
 }
