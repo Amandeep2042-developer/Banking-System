@@ -38,4 +38,13 @@ public class CustomerServiceImpl implements CustomerService {
 
         return modelMapper.map(customer , CustomerProfileUpdateResponseDto.class);
     }
+
+    @Override
+    public CustomerProfileUpdateResponseDto myProfile() {
+        BankUser bankUser = (BankUser) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+         Customer customer = customerRepository.findById(bankUser.getId()).orElseThrow(() -> new IllegalArgumentException("Customer not found "));
+
+return  modelMapper.map(customer, CustomerProfileUpdateResponseDto.class);
+
+    }
 }

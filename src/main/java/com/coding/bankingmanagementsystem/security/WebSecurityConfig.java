@@ -24,6 +24,7 @@ public class WebSecurityConfig {
                         .requestMatchers("/admin/**").permitAll()
                         .requestMatchers("/account/**").permitAll()
                         .requestMatchers("/customer/**").permitAll()
+                        .requestMatchers("/transaction/**").permitAll()
                 .anyRequest().authenticated()
 
              )

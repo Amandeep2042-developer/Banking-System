@@ -1,5 +1,6 @@
 package com.coding.bankingmanagementsystem.entity;
 
+import com.coding.bankingmanagementsystem.Enum.AccountStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -22,7 +23,9 @@ public class Account {
     private Long  accountNumber;
     private String accountType;
     private Long balance;
-    private String status;
+
+    @Enumerated(EnumType.STRING)
+    private AccountStatus accountStatus;
 
     @ManyToOne
     @JoinColumn

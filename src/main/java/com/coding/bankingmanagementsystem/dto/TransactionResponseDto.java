@@ -1,5 +1,7 @@
 package com.coding.bankingmanagementsystem.dto;
 
+import com.coding.bankingmanagementsystem.Enum.TransactionStatus;
+import com.coding.bankingmanagementsystem.Enum.TransactionType;
 import jakarta.persistence.Column;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -8,6 +10,7 @@ import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Data
 public class TransactionResponseDto {
@@ -15,11 +18,12 @@ public class TransactionResponseDto {
 
     private Long transactionId;
     private Long amount ;
-    private String transactionType;
-    private String transactionStatus;
+    private TransactionType transactionType;
+    private TransactionStatus transactionStatus;
+    private String discription;
 
     @CreationTimestamp
-    private LocalDate transactionDate ;
+    private LocalDateTime dateAndTime;
 
 
 }

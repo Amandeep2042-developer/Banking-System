@@ -1,5 +1,6 @@
 package com.coding.bankingmanagementsystem.dto;
 
+import com.coding.bankingmanagementsystem.Enum.AccountStatus;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -14,6 +15,6 @@ public class AccountResponseDto {
     private Long  accountNumber;
     private String accountType;
     private Long balance;
-    private String status;
+    private AccountStatus accountStatus ;
 
 }

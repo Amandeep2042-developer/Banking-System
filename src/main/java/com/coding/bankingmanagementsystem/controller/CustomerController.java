@@ -5,10 +5,7 @@ import com.coding.bankingmanagementsystem.dto.CustomerProfileUpdateResponseDto;
 import com.coding.bankingmanagementsystem.service.CustomerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/customer")
@@ -21,6 +18,12 @@ public class CustomerController {
     @PostMapping("/updateProfile")
     public ResponseEntity<CustomerProfileUpdateResponseDto> updateUser(@RequestBody CustomerProfileUpdateRequestDto customerProfileUpdateRequestDto){
         return ResponseEntity.ok(customerService.updateUserProfile(customerProfileUpdateRequestDto));
+    }
+
+
+    @GetMapping("/myProfile")
+    public  ResponseEntity<CustomerProfileUpdateResponseDto> myProfile(){
+        return ResponseEntity.ok(customerService.myProfile());
     }
 
 }

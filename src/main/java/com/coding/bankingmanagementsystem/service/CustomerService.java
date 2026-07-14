@@ -6,4 +6,6 @@ import com.coding.bankingmanagementsystem.dto.CustomerProfileUpdateResponseDto;
 
 public interface CustomerService {
     CustomerProfileUpdateResponseDto updateUserProfile(CustomerProfileUpdateRequestDto customerProfileUpdateRequestDto);
+
+    CustomerProfileUpdateResponseDto myProfile();
 }

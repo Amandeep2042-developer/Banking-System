@@ -4,8 +4,11 @@ import lombok.Data;
 
 @Data
 public class TransferRequestDto {
-    private Long fromAccount;
-    private Long toAccount;
+
+    private Long senderAccount;
+    private Long receiverAccount;
     private Long amount ;
-    private String remarks;
+
+    private String discription;
+
 }

@@ -1,13 +1,16 @@
 package com.coding.bankingmanagementsystem.entity;
 
 
+import com.coding.bankingmanagementsystem.Enum.PermissionType;
 import com.coding.bankingmanagementsystem.Enum.RoleType;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Entity
 @Builder
@@ -30,8 +33,12 @@ public class BankUser implements UserDetails {
     @ElementCollection(fetch = FetchType.EAGER)
     @Enumerated(EnumType.STRING)
     private Set<RoleType> roles = new HashSet<>();
+
+
     private boolean enabled;
 
+    @Enumerated(EnumType.STRING)
+ private PermissionType permissionType ;
 
     @OneToOne(mappedBy = "bankUser",
             cascade = CascadeType.ALL,
@@ -41,7 +48,11 @@ public class BankUser implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+
+        return roles
+                .stream()
+                .map( roleType -> new SimpleGrantedAuthority("ROLE_"+roleType.name()))
+                .collect(Collectors.toSet());
     }
 
     @Override

@@ -1,8 +1,11 @@
 package com.coding.bankingmanagementsystem.service.ServiceImpl;
 
+import com.coding.bankingmanagementsystem.Enum.RoleType;
 import com.coding.bankingmanagementsystem.dto.*;
+import com.coding.bankingmanagementsystem.entity.Account;
 import com.coding.bankingmanagementsystem.entity.BankUser;
 import com.coding.bankingmanagementsystem.entity.Customer;
+import com.coding.bankingmanagementsystem.repository.AccountRepository;
 import com.coding.bankingmanagementsystem.repository.BankUserRepository;
 import com.coding.bankingmanagementsystem.repository.CustomerRepository;
 import com.coding.bankingmanagementsystem.service.BankUserService;
@@ -12,12 +15,13 @@ import org.modelmapper.ModelMapper;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-
-import static org.aspectj.weaver.tools.cache.SimpleCacheFactory.enabled;
+import java.util.Collections;
+import java.util.List;
 
 
 @RequiredArgsConstructor
@@ -30,13 +34,15 @@ private final AuthenticationManager authenticationManager;
 private final AuthUtil authUtil ;
 
 private final CustomerRepository customerRepository ;
+    private final AccountRepository accountRepository;
 
-@Transactional
+    @Transactional
     @Override
     public String registerNewUser(RegisterRequestDto registerRequestDto) {
         BankUser bankUser = BankUser.builder()
                 .username(registerRequestDto.getUsername())
                 .password(passwordEncoder.encode(registerRequestDto.getPassword()))
+               // .roles(RoleType.USER)
                 .build();
 
 
@@ -79,6 +85,44 @@ return new LoginResponseDto(bankUser.getId() , token );
        bankUser.setEnabled(updateUserRequestDto.isEnabled());
         bankUserRepository.save(bankUser);
         return  modelMapper.map(bankUser , UpdateUserResponseDto.class);
+    }
+
+    @Transactional
+    @Override
+    public UpdateUserResponseDto updateStatus(UpdateUserRequestDto updateUserRequestDto) {
+        BankUser principal = (BankUser) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        BankUser bankUser = bankUserRepository.findById(principal.getId()).orElseThrow(() -> new IllegalArgumentException("User not found "));
+        Customer customer = bankUser.getCustomer();
+
+        if(customer == null){
+            throw new IllegalArgumentException("Customer not found");
+
+        }
+
+        if(customer.getAccounts().isEmpty()){
+            throw new IllegalArgumentException("Account not found ");
+        }
+
+        Account account = accountRepository.findByAccountNumber(updateUserRequestDto.getAccountNumber());
+
+        account.setAccountStatus(updateUserRequestDto.getAccountStatus());
+        account.setAccountNumber(updateUserRequestDto.getAccountNumber());
+
+        accountRepository.save(account);
+
+        return modelMapper.map(account , UpdateUserResponseDto.class);
+
+    }
+
+
+    @Override
+    public List<CustomerProfileUpdateResponseDto> viewAllCustomers() {
+
+       List<Customer> customer =customerRepository.findAll();
+        return customer.stream()
+                .map(customers -> modelMapper.map(customers , CustomerProfileUpdateResponseDto.class))
+                .toList();
     }
 
 

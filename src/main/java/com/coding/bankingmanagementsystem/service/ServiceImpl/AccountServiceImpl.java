@@ -1,5 +1,6 @@
 package com.coding.bankingmanagementsystem.service.ServiceImpl;
 
+import com.coding.bankingmanagementsystem.Enum.AccountStatus;
 import com.coding.bankingmanagementsystem.dto.AccountRequestDto;
 import com.coding.bankingmanagementsystem.dto.AccountResponseDto;
 import com.coding.bankingmanagementsystem.entity.Account;
@@ -13,6 +14,8 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -42,9 +45,10 @@ private  final ModelMapper modelMapper ;
         Account account = new Account();
         account.setAccountType(dto.getAccountType());
         account.setBalance(dto.getBalance());
-
+        account.setAccountNumber(System.currentTimeMillis());
+        account.setAccountStatus(AccountStatus.PENDING);
         account.setCustomer(customer);
-        customer.getAccounts().add(account);
+        account.getCustomer().getAccounts().add(account);
 
         accountRepository.save(account);
 
@@ -53,14 +57,13 @@ private  final ModelMapper modelMapper ;
         response.setAccountType(account.getAccountType());
         response.setBalance(account.getBalance());
         response.setAccountNumber(account.getAccountNumber());
-        response.setStatus(account.getStatus());
+        response.setAccountStatus(account.getAccountStatus());
 
         return response;
     }
 
     @Override
-    public AccountResponseDto viewCurrentUserAccount(Long id) {
-
+    public List<AccountResponseDto> viewCurrentUserAccounts(Long id) {
         BankUser bankUser = bankUserRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
@@ -73,9 +76,20 @@ private  final ModelMapper modelMapper ;
             throw new IllegalArgumentException("No Account Found");
         }
 
-        Account account = customer.getAccounts().get(0);
 
-        return modelMapper.map(account , AccountResponseDto.class);
+        return customer.getAccounts()
+                .stream()
+                .map( account -> modelMapper.map(account , AccountResponseDto.class))
+                .toList();
+    }
+
+    @Override
+    public List<AccountResponseDto> viewAllAccounts() {
+        List<Account> account = accountRepository.findAll();
+
+        return account.stream()
+                .map( accounts -> modelMapper.map(accounts , AccountResponseDto.class))
+                .toList();
     }
 
 }

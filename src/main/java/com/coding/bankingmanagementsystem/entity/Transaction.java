@@ -1,10 +1,13 @@
 package com.coding.bankingmanagementsystem.entity;
 
+import com.coding.bankingmanagementsystem.Enum.TransactionStatus;
+import com.coding.bankingmanagementsystem.Enum.TransactionType;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Getter
@@ -21,13 +24,17 @@ public class Transaction {
      private Long senderAccount;
     private Long receiverAccount;
     private Long amount ;
-    private String transactionType;
-    private String transactionStatus;
+    private Long currentBalance;
+    @Enumerated(EnumType.STRING)
+    private TransactionType transactionType;
+
+    @Enumerated(EnumType.STRING)
+    private TransactionStatus transactionStatus ;
 
     @CreationTimestamp
-    private LocalDate transactionDate ;
+    private LocalDateTime dateAndTime ;
 
-    private String remarks;
+    private String discription;
 
     @ManyToOne
     @JoinColumn

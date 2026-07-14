@@ -10,6 +10,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 import static org.apache.coyote.http11.Constants.a;
 
 @RestController
@@ -27,10 +29,10 @@ public class AccountController {
     }
 
 
-    @GetMapping("/myAccount")
-    public ResponseEntity<AccountResponseDto> viewCurrentUserAccount(){
+    @GetMapping("/myAccounts")
+    public ResponseEntity<List<AccountResponseDto>> viewCurrentUserAccount(){
         BankUser bankUser = (BankUser) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        return ResponseEntity.ok(accountService.viewCurrentUserAccount(bankUser.getId()));
+        return ResponseEntity.ok(accountService.viewCurrentUserAccounts(bankUser.getId()));
     }
 
 
