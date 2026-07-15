@@ -1,9 +1,6 @@
 package com.coding.bankingmanagementsystem.controller;
 
-import com.coding.bankingmanagementsystem.dto.AccountResponseDto;
-import com.coding.bankingmanagementsystem.dto.CustomerProfileUpdateResponseDto;
-import com.coding.bankingmanagementsystem.dto.UpdateUserRequestDto;
-import com.coding.bankingmanagementsystem.dto.UpdateUserResponseDto;
+import com.coding.bankingmanagementsystem.dto.*;
 import com.coding.bankingmanagementsystem.service.AccountService;
 import com.coding.bankingmanagementsystem.service.BankUserService;
 import lombok.RequiredArgsConstructor;
@@ -38,5 +35,11 @@ private final AccountService accountService;
     @GetMapping("/viewAllAccounts")
     public ResponseEntity<List<AccountResponseDto>> viewAllAccounts(){
         return ResponseEntity.ok(accountService.viewAllAccounts());
+    }
+
+    @PostMapping("/onBoardNewAdmin")
+    public ResponseEntity<String> addNewAdmin(@RequestBody AddAdminRequestDto addAdminRequestDto){
+        String message = bankUserService.addNewAdmin(addAdminRequestDto);
+        return ResponseEntity.ok(message);
     }
 }

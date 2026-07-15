@@ -11,6 +11,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class CustomerProfileUpdateRequestDto {
 
+    private String name;
     private String address;
     private LocalDate dob;
     private Long phoneNumber;

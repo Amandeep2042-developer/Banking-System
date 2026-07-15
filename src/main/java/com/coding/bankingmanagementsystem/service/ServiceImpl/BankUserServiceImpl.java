@@ -12,6 +12,7 @@ import com.coding.bankingmanagementsystem.service.BankUserService;
 import com.coding.bankingmanagementsystem.util.AuthUtil;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -22,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
 
 @RequiredArgsConstructor
@@ -42,7 +44,7 @@ private final CustomerRepository customerRepository ;
         BankUser bankUser = BankUser.builder()
                 .username(registerRequestDto.getUsername())
                 .password(passwordEncoder.encode(registerRequestDto.getPassword()))
-               // .roles(RoleType.USER)
+                .roles(Set.of(RoleType.CUSTOMER))
                 .build();
 
 
@@ -116,6 +118,7 @@ return new LoginResponseDto(bankUser.getId() , token );
     }
 
 
+    @PreAuthorize("hasRole('ADMIN')")
     @Override
     public List<CustomerProfileUpdateResponseDto> viewAllCustomers() {
 
@@ -123,6 +126,24 @@ return new LoginResponseDto(bankUser.getId() , token );
         return customer.stream()
                 .map(customers -> modelMapper.map(customers , CustomerProfileUpdateResponseDto.class))
                 .toList();
+    }
+
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @Override
+    public String addNewAdmin(AddAdminRequestDto addAdminRequestDto) {
+
+        BankUser bankUser = bankUserRepository.findById(addAdminRequestDto.getUserId()).orElseThrow();
+
+        if(bankUser.getRoles().contains(RoleType.ADMIN)){
+            throw  new IllegalArgumentException("User is already an admin");
+        }
+
+        bankUser.getRoles().add(RoleType.ADMIN);
+        bankUserRepository.save(bankUser);
+
+        return "Admin created successfully....";
+
     }
 
 

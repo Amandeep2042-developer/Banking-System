@@ -6,31 +6,38 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 @Getter
 public enum PermissionType {
-
-    // User
+    // USER
+    USER_CREATE("user:create"),
     USER_READ("user:read"),
     USER_UPDATE("user:update"),
 
-    // Customer
+
+    // CUSTOMER
+    CUSTOMER_CREATE("customer:create"),
     CUSTOMER_READ("customer:read"),
     CUSTOMER_UPDATE("customer:update"),
 
-    // Account
+    // ACCOUNT
     ACCOUNT_CREATE("account:create"),
     ACCOUNT_READ("account:read"),
     ACCOUNT_UPDATE("account:update"),
 
-    // Transaction
+    // TRANSACTION
     TRANSACTION_DEPOSIT("transaction:deposit"),
     TRANSACTION_WITHDRAW("transaction:withdraw"),
     TRANSACTION_TRANSFER("transaction:transfer"),
     TRANSACTION_READ("transaction:read"),
 
-    // Admin
+
+
+    // ADMIN
+    ADMIN_CREATE("admin:create"),
     ADMIN_READ("admin:read"),
     ADMIN_UPDATE("admin:update"),
-    ADMIN_APPROVE_ACCOUNT("admin:approve"),
-    ADMIN_DISABLE_USER("admin:disable");
+    ROLE_ASSIGN("role:assign"),
+    ROLE_REMOVE("role:remove");
 
     private final String permission;
+
+
 }

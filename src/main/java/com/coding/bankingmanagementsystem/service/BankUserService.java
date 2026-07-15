@@ -16,4 +16,6 @@ public interface BankUserService {
     UpdateUserResponseDto updateStatus(UpdateUserRequestDto updateUserRequestDto);
 
     List<CustomerProfileUpdateResponseDto> viewAllCustomers();
+
+    String addNewAdmin(AddAdminRequestDto addAdminRequestDto);
 }

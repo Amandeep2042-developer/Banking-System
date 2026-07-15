@@ -28,7 +28,7 @@ public class CustomerServiceImpl implements CustomerService {
 
 
                 customer.setDob(customerProfileUpdateRequestDto.getDob());
-
+customer.setName(customerProfileUpdateRequestDto.getName());
                 customer.setAddress(customerProfileUpdateRequestDto.getAddress());
                 customer.setPhoneNumber(customerProfileUpdateRequestDto.getPhoneNumber());
         System.out.println(customer.getDob());

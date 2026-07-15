@@ -2,6 +2,7 @@ package com.coding.bankingmanagementsystem.entity;
 
 
 import com.coding.bankingmanagementsystem.Enum.PermissionType;
+import com.coding.bankingmanagementsystem.Enum.RolePermissionMapping;
 import com.coding.bankingmanagementsystem.Enum.RoleType;
 import jakarta.persistence.*;
 import lombok.*;
@@ -32,7 +33,7 @@ public class BankUser implements UserDetails {
 
     @ElementCollection(fetch = FetchType.EAGER)
     @Enumerated(EnumType.STRING)
-    private Set<RoleType> roles = new HashSet<>();
+    private Set<RoleType> roles ;
 
 
     private boolean enabled;
@@ -49,10 +50,14 @@ public class BankUser implements UserDetails {
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
 
-        return roles
-                .stream()
-                .map( roleType -> new SimpleGrantedAuthority("ROLE_"+roleType.name()))
-                .collect(Collectors.toSet());
+        Set<SimpleGrantedAuthority> authorities = new HashSet<>();
+         roles.forEach(  roleType -> {
+             Set<SimpleGrantedAuthority> permission = RolePermissionMapping.getAuthoritiesForRole(roleType) ;
+             authorities.addAll(permission);
+             authorities.add(new SimpleGrantedAuthority("ROLE_"+roleType.name()));
+         } );
+
+        return authorities ;
     }
 
     @Override
